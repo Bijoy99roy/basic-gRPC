@@ -1,0 +1,24 @@
+[package]
+name = "streaming_gRPC"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = {version="1.47.1", features=['full']}
+tonic = "0.14.2"
+prost = "0.14.1"
+tokio-stream = "0.1.17"
+tonic-prost = "0.14.2"
+
+
+
+[build-dependencies]
+tonic-prost-build = "0.14.2"
+
+[[bin]]
+name="grpc-server"
+path="src/server.rs"
+
+[[bin]]
+name="grpc-client"
+path="src/client.rs"

@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package streamdummy;
+
+service StreamService {
+  // Server streaming
+  rpc GenerateNumbers(StreamRequest) returns (stream StreamResponse);
+
+  // Client streaming
+  rpc Upload(stream StreamRequest) returns (StreamResponse);
+
+  // Bidirectional streaming
+  rpc Chat(stream StreamRequest) returns (stream StreamResponse);
+}
+
+message StreamRequest {
+  string message = 1;
+}
+
+message StreamResponse {
+  string message = 1;
+}
